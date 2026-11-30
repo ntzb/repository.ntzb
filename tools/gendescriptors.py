@@ -1122,14 +1122,21 @@ TMDB = "python/lib/tmdbscraper/tmdb.py"
 TITLE_FIND = "            'title': movie['title'],"
 TITLE_WITH = "            'title': movie_fallback.get('title') or movie['title'],"
 
+FALLBACK_FIND = """        if self.language != ENGLISH and (not movie.get('overview') or not movie.get('tagline') or
+                                         not (movie.get('trailers') or {}).get('youtube')):
+"""
+FALLBACK_WITH = """        if self.language != ENGLISH:
+"""
+
 ART_FIND = "        available_art = _parse_artwork(movie, collection, self.urls, self.language)"
 ART_WITH = "        available_art = _parse_artwork(movie, collection, self.urls, 'en')"
 
 
 def english_title_edits(tree):
-    # _gather_details() already fetches the untranslated movie unconditionally, for
-    # its artwork and as the plot fallback, so preferring its title costs no extra
-    # request: with the scraper set to he-IL this gives English titles, Hebrew plots.
+    # Since 3.3.0 the English movie is only fetched for text the chosen language lacks;
+    # fetch it whenever the language isn't English, as before, so with the scraper set
+    # to he-IL this gives English titles, Hebrew plots.
+    yield TMDB, "replace", FALLBACK_FIND, FALLBACK_WITH
     yield TMDB, "replace", TITLE_FIND, TITLE_WITH
     # _build_image_list_with_fallback puts the scraper language first, so he-IL
     # would pick Hebrew posters. Artwork is chosen in English regardless of the

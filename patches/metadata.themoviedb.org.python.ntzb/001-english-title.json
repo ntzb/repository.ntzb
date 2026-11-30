@@ -17,7 +17,17 @@
       "kind": "replace",
       "count": 1,
       "contexts": [
-        "f3ef943050a357e97af095aa30807b882563ae3d547208573ca4ae7349228e06"
+        "cee85c3cbb85fc442fe76e6507a372c4b3abf753fbc71cdcb1c31bef0bce8e4b"
+      ],
+      "find": "        if self.language != ENGLISH and (not movie.get('overview') or not movie.get('tagline') or\n                                         not (movie.get('trailers') or {}).get('youtube')):\n",
+      "with": "        if self.language != ENGLISH:\n"
+    },
+    {
+      "file": "python/lib/tmdbscraper/tmdb.py",
+      "kind": "replace",
+      "count": 1,
+      "contexts": [
+        "41c6e52bf431d1f31a59101e61d073e144cd6b634b08e4627f8dc5df58d53a09"
       ],
       "find": "            'title': movie['title'],",
       "with": "            'title': movie_fallback.get('title') or movie['title'],"
@@ -27,7 +37,7 @@
       "kind": "replace",
       "count": 1,
       "contexts": [
-        "3e12b9a7816d27ce4973b3760280ba89ee8a17cbe910e1cbc5f7f538ac13375a"
+        "210e3431643bd7c549a7f314f58b8e86339b6d521c22a83da111df41164ab3a1"
       ],
       "find": "        available_art = _parse_artwork(movie, collection, self.urls, self.language)",
       "with": "        available_art = _parse_artwork(movie, collection, self.urls, 'en')"
