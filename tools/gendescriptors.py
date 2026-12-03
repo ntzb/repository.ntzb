@@ -422,11 +422,11 @@ def skeleton_edits(tree):
 
 
 def font_edits(tree):
-    for weight in ("Regular", "Bold"):
-        f = "resource://resource.font.robotocjksc/Inter-Unicode-%s.ttf" % weight
-        yield FONTXML, "replace", f, f.replace("resource.font.robotocjksc", FONT_ADDON)
+    for weight in ("Regular", "Bold", "Bold-Lines", "Bold-Lines-Tiny", "Bold-Spaced"):
+        f = "resource://resource.font.inter.unicode/Inter-Unicode-%s.ttf" % weight
+        yield FONTXML, "replace", f, f.replace("resource.font.inter.unicode", FONT_ADDON)
     yield "addon.xml", "insert", "    </requires>", \
-        '        <import addon="%s" version="1.1.0" />\n    </requires>' % FONT_ADDON
+        '        <import addon="%s" version="1.2.0" />\n    </requires>' % FONT_ADDON
 
 
 HELPER_TMDBAPI = "resources/tmdbhelper/lib/api/tmdb/api.py"

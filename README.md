@@ -194,6 +194,11 @@ IPA letters, so the merge dropped the DejaVu originals and never mapped them. Th
 `resource.font.af3hebrew` with those six restored from the original donor, and repoints the skin's
 fontset at it.
 
+Since 3.6.1 the fonts come from `resource.font.inter.unicode` (same fonts, same gap), which adds
+`Bold-Lines`, `Bold-Lines-Tiny` and `Bold-Spaced`. The Lines fonts draw only a bar above and below
+each glyph's advance, and Spaced is Bold shifted and widened, so `tools/fixvariants.py` rebuilds
+the three from our Bold: bars at its Hebrew advances, its outlines with Spaced's shift.
+
 ### metadata.themoviedb.org.python.ntzb
 
 | # | change | upstream |

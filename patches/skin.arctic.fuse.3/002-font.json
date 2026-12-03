@@ -17,10 +17,10 @@
       "kind": "replace",
       "count": 2,
       "contexts": [
-        "ec7761e25362cd3c24321fe1874758dbfe59e36a99b0562b5cfe36198f9be33a",
-        "2845b8b01263a08beb94dc129b883a3ee9fd7536aaaaa5f376874d209f747835"
+        "84ad3e21a273f5efc9b8373d47be016fcd8368cc018ad26331739f1a810fa900",
+        "c61f205e7941f8e01969be02142b09a195116516a97e7bccff5504e612fc4d69"
       ],
-      "find": "resource://resource.font.robotocjksc/Inter-Unicode-Regular.ttf",
+      "find": "resource://resource.font.inter.unicode/Inter-Unicode-Regular.ttf",
       "with": "resource://resource.font.af3hebrew/Inter-Unicode-Regular.ttf"
     },
     {
@@ -28,20 +28,50 @@
       "kind": "replace",
       "count": 1,
       "contexts": [
-        "556197c2065433a5852d1e7cf1abce058bff31e5fb9f48a0e4a3e860777dbc4e"
+        "5013f744235aa6d3af36e83bc6469b511c3c0b7ad6b5a631bf7c61121911c68d"
       ],
-      "find": "resource://resource.font.robotocjksc/Inter-Unicode-Bold.ttf",
+      "find": "resource://resource.font.inter.unicode/Inter-Unicode-Bold.ttf",
       "with": "resource://resource.font.af3hebrew/Inter-Unicode-Bold.ttf"
+    },
+    {
+      "file": "1080i/Font.xml",
+      "kind": "replace",
+      "count": 1,
+      "contexts": [
+        "1d46f4391be126e67e116b0e8ac2b0230e9574b1bc7b49dc0a99d8fcb694e949"
+      ],
+      "find": "resource://resource.font.inter.unicode/Inter-Unicode-Bold-Lines.ttf",
+      "with": "resource://resource.font.af3hebrew/Inter-Unicode-Bold-Lines.ttf"
+    },
+    {
+      "file": "1080i/Font.xml",
+      "kind": "replace",
+      "count": 1,
+      "contexts": [
+        "a36382e38d2b2377c053cba1e9b36c1a60b92b4746ea95bc4eaedd9777181c96"
+      ],
+      "find": "resource://resource.font.inter.unicode/Inter-Unicode-Bold-Lines-Tiny.ttf",
+      "with": "resource://resource.font.af3hebrew/Inter-Unicode-Bold-Lines-Tiny.ttf"
+    },
+    {
+      "file": "1080i/Font.xml",
+      "kind": "replace",
+      "count": 1,
+      "contexts": [
+        "cbf7b5e9f656ec4e3d629615f354ea366a19912635d971d82977fb27b705a4e2"
+      ],
+      "find": "resource://resource.font.inter.unicode/Inter-Unicode-Bold-Spaced.ttf",
+      "with": "resource://resource.font.af3hebrew/Inter-Unicode-Bold-Spaced.ttf"
     },
     {
       "file": "addon.xml",
       "kind": "insert",
       "count": 1,
       "contexts": [
-        "c1a441472b8e56f069f00fcbc447dfd865794772c41029f1911d9737084d499b"
+        "34070e3ebefd93dad0f16264f3703c2297e7dd9e98fab2ab8f934bdcf21e7432"
       ],
       "find": "    </requires>",
-      "with": "        <import addon=\"resource.font.af3hebrew\" version=\"1.1.0\" />\n    </requires>"
+      "with": "        <import addon=\"resource.font.af3hebrew\" version=\"1.2.0\" />\n    </requires>"
     }
   ]
 }
