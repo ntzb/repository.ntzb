@@ -326,7 +326,7 @@ SKELETON_DEF = """    <include name="Info_Meta_Skeleton">
 
 """ + SKELETON_DEF_ANCHOR
 
-SKELETON_ROW_ANCHOR = "                    <!-- Ratings -->"
+SKELETON_ROW_ANCHOR = "                    <!-- Ratings."
 
 _SKELETON_ITEM = """                    <include content="Info_Meta_Skeleton" condition="$PARAM[include_tmdbhelper]">
                         <param name="visible">[%s] + [%s]</param>
