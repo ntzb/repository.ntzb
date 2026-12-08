@@ -884,18 +884,22 @@ WIREFRAMES = "".join(
 
 
 # The catch-all is the last rule in both files and is what upstream inserts ahead of, so
-# anchoring on it puts the new rules where a merged upstream would have put them.
-GENRULE_ANCHOR = ("        <rule>\n"
-                  "            <condition>True</condition>\n"
-                  "            <value>List_Landscape_Row</value>\n"
-                  "        </rule>\n")
+# anchoring on it puts the new rules where a merged upstream would have put them. Since
+# 3.7.1 a wall maps each style to its own _Wall include rather than reusing the row.
+def _genrule_anchor(kind):
+    return ("        <rule>\n"
+            "            <condition>True</condition>\n"
+            "            <value>List_Landscape_%s</value>\n"
+            "        </rule>\n" % kind)
 
-GENRULES = "".join(
-    "        <rule>\n"
-    "            <condition>{item_widget_style}==%s</condition>\n"
-    "            <value>List_%s_Row</value>\n"
-    "        </rule>\n" % (style, style)
-    for style, _, _ in _styles()) + GENRULE_ANCHOR
+
+def _genrules(kind):
+    return "".join(
+        "        <rule>\n"
+        "            <condition>{item_widget_style}==%s</condition>\n"
+        "            <value>List_%s_%s</value>\n"
+        "        </rule>\n" % (style, style, kind)
+        for style, _, _ in _styles()) + _genrule_anchor(kind)
 
 # _Widget_Row stands up Widget_Busy_BlankItems__$PARAM[include] while the widget loads, so
 # a row include with no placeholder of that name leaves an unresolved include in the log
@@ -908,6 +912,20 @@ BUSY = "".join(
     "        <include>Widget_Busy_BlankItems__List_%s_Row</include>\n"
     "    </include>\n" % (style, base)
     for style, _, base in _styles()) + BUSY_ANCHOR
+
+# The wall placeholder takes wall_first_row from Widget_Busy, so ours passes it on.
+BUSY_WALL_ANCHOR = '    <include name="Widget_Busy_BlankItems__List_Landscape_Wall">\n'
+
+BUSY_WALL = "".join(
+    '    <include name="Widget_Busy_BlankItems__List_%s_Wall">\n'
+    '        <param name="wall_first_row">true</param>\n'
+    "        <definition>\n"
+    '            <include content="Widget_Busy_BlankItems__List_%s_Wall">\n'
+    '                <param name="wall_first_row">$PARAM[wall_first_row]</param>\n'
+    "            </include>\n"
+    "        </definition>\n"
+    "    </include>\n" % (style, base)
+    for style, _, base in _styles()) + BUSY_WALL_ANCHOR
 
 LAYOUT_ANCHOR = '    <include name="Layout_Landscape">\n'
 ROW_ANCHOR = '    <include name="List_Landscape_Row">\n'
@@ -986,10 +1004,18 @@ def nextup_edits(tree):
             row = _swap(row, CONTROL_LINE,
                         DIFFUSE_LINE % SMALL_DIFFUSE + CONTROL_LINE, 1)
         rows.append(row)
+        # The wall is upstream's wall around the row, at the wall's own sizes.
+        wall = _include_block(tree, LISTSXML, "List_%s_Wall" % base)
+        wall = _swap(wall, '<include name="List_%s_Wall">' % base,
+                     '<include name="List_%s_Wall">' % style, 1)
+        wall = _swap(wall, '<include content="List_%s_Row">' % base,
+                     '<include content="List_%s_Row">' % style, 1)
+        rows.append(wall)
 
     yield LAYOUTSXML, "insert", LAYOUT_ANCHOR, "\n".join(layouts) + "\n" + LAYOUT_ANCHOR
     yield LISTSXML, "insert", ROW_ANCHOR, "\n".join(rows) + "\n" + ROW_ANCHOR
     yield WIDGETSXML, "insert", BUSY_ANCHOR, BUSY
+    yield WIDGETSXML, "insert", BUSY_WALL_ANCHOR, BUSY_WALL
     yield LABELSXML, "insert", LABEL_STYLE_ANCHOR, \
         SHOWTITLE_LABEL_VARS + LABEL_STYLE_ANCHOR + _style_labels("ListItem")
     yield LABELSXML, "insert", LABEL_SHORTCUT_STYLE_ANCHOR, \
@@ -998,8 +1024,8 @@ def nextup_edits(tree):
         _style_images()
     yield DIALOGCUSTOM, "insert", CARDS_ANCHOR, CARDS
     yield DIALOGCUSTOM, "insert", WIREFRAME_ANCHOR, WIREFRAMES
-    yield GENROW, "insert", GENRULE_ANCHOR, GENRULES
-    yield GENWALL, "insert", GENRULE_ANCHOR, GENRULES
+    yield GENROW, "insert", _genrule_anchor("Row"), _genrules("Row")
+    yield GENWALL, "insert", _genrule_anchor("Wall"), _genrules("Wall")
 
 
 PVROSD = "1080i/DialogPVRChannelsOSD.xml"
