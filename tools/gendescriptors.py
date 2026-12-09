@@ -398,10 +398,10 @@ SKELETON_DEBUG_BLOCK = ("""
 
 SKELETON_TOGGLE = _radio_setting(
     "details_ratings_placeholder", "details_ratings", "Loading placeholder", SKELETON_SETTING,
-    "!Skin.HasSetting(%s)" % SKELETON_SETTING, visible="$EXP[Exp_TMDbHelper_IsData]") + _radio_setting(
+    "!Skin.HasSetting(%s)" % SKELETON_SETTING, visible="Skin.HasSetting(TMDbHelper.EnableData)") + _radio_setting(
     "details_ratings_placeholder_debug", "details_ratings", "Loading placeholder debug", SKELETON_DEBUG,
     "Skin.HasSetting(%s)" % SKELETON_DEBUG,
-    visible="$EXP[Exp_TMDbHelper_IsData] + !Skin.HasSetting(%s)" % SKELETON_SETTING)
+    visible="Skin.HasSetting(TMDbHelper.EnableData) + !Skin.HasSetting(%s)" % SKELETON_SETTING)
 
 
 def skeleton_edits(tree):
