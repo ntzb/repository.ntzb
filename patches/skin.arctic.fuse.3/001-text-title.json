@@ -18,9 +18,9 @@
       "count": 4,
       "contexts": [
         "3877603e34d9753c6777ce581b365159f4f012f4265ae1c895424251c179b5ae",
-        "99ae87ef9b4cf54e61cd1ff58cdb456ad100c6301b3385c826c1109a3e0c0714",
-        "98870f057126130fc77d637a491d87f534365d8b4199cb632c8740d8ef0afc20",
-        "f017bd3592a68a7903a5363820f881b00a8a4040a0a94709c9e4c64ee1d8510f"
+        "4d2ff6da904a0ff2a3b0829c5f5c3dd85816068bd4e8ba66ed5924a4fa4ea915",
+        "377731f1142f20535de01ee886f39e3fc606986d8c26eec039b2865bc2e494ec",
+        "3ff856f7a5d771a24e5f571f746e461ebf3ff142492e58889ce459629bd207e3"
       ],
       "find": "<control type=\"image\">\n                    <height>info_title_logo_h</height>",
       "with": "<control type=\"image\">\n                    <visible>!Skin.HasSetting(View.DisableClearlogoTitle)</visible>\n                    <height>info_title_logo_h</height>"
@@ -30,43 +30,43 @@
       "kind": "replace",
       "count": 3,
       "contexts": [
-        "83c9510714f0b06e230a3d48e9624477ae41b89a3313abed89e665c5bb799454",
-        "b6f03986de4917d82928846b08eda4b69b7360925829963e5062d4e7f45b1a8b",
-        "6e5593aa7eda6a189a983f84de9b66e8c5d6b7f171573b6a64c9bf5dc9904994"
+        "456198ac6945005527e4251b49453b7e09f1cab96dfc296f3484de9d7d1e52ae",
+        "2ff8b4adcd86c2e4ac490e6bbc2dda82c192f2f54ea3901fd36de1bf1a78d190",
+        "7c9cc61492ede78ef1caf3124a0e5e1bf32ecc4a105d2d22419ed812800297fb"
       ],
-      "find": "<visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Art(clearlogo))</visible>",
-      "with": "<visible>[String.IsEmpty($PARAM[container]$PARAM[listitem].Art(clearlogo)) | Skin.HasSetting(View.DisableClearlogoTitle)]</visible>"
+      "find": "<visible>String.IsEmpty($PARAM[container]$PARAM[listitem_art].Art(clearlogo))</visible>",
+      "with": "<visible>[String.IsEmpty($PARAM[container]$PARAM[listitem_art].Art(clearlogo)) | Skin.HasSetting(View.DisableClearlogoTitle)]</visible>"
     },
     {
       "file": "1080i/Includes_Info.xml",
       "kind": "replace",
       "count": 2,
       "contexts": [
-        "297b99a644449ef88b768271bb4aa11018a9a94fc52f81f16b8eda348e72969b",
-        "7e3c7338575f2418411a7aee406d1b5572629af84bdef39b6c75860d94b39066"
+        "aad3ca2a283ee76a35e2167525b88c8a49f4e9ff8a9d54a9c31d791ce1398537",
+        "6b09f743114f318f18079ad165f390304f26f0cec08c69cda46a0567db3af719"
       ],
-      "find": "<visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Art(tvshow.clearlogo))</visible>",
-      "with": "<visible>[String.IsEmpty($PARAM[container]$PARAM[listitem].Art(tvshow.clearlogo)) | Skin.HasSetting(View.DisableClearlogoTitle)]</visible>"
+      "find": "<visible>String.IsEmpty($PARAM[container]$PARAM[listitem_art].Art(tvshow.clearlogo))</visible>",
+      "with": "<visible>[String.IsEmpty($PARAM[container]$PARAM[listitem_art].Art(tvshow.clearlogo)) | Skin.HasSetting(View.DisableClearlogoTitle)]</visible>"
     },
     {
       "file": "1080i/Includes_Info.xml",
       "kind": "replace",
       "count": 1,
       "contexts": [
-        "99d3aacfc18eae029169c7c47c580f092e0189e50c1f41ac3d5bca4c5f46a9ba"
+        "aa531b09bf00a89376aef193c8d4d139a0c617f9ddb68f4694855edb23d0c220"
       ],
-      "find": "<visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Art(artist.clearlogo))</visible>",
-      "with": "<visible>[String.IsEmpty($PARAM[container]$PARAM[listitem].Art(artist.clearlogo)) | Skin.HasSetting(View.DisableClearlogoTitle)]</visible>"
+      "find": "<visible>String.IsEmpty($PARAM[container]$PARAM[listitem_art].Art(artist.clearlogo))</visible>",
+      "with": "<visible>[String.IsEmpty($PARAM[container]$PARAM[listitem_art].Art(artist.clearlogo)) | Skin.HasSetting(View.DisableClearlogoTitle)]</visible>"
     },
     {
       "file": "1080i/Includes_Info.xml",
       "kind": "replace",
       "count": 4,
       "contexts": [
-        "2d09215c20273191818721f3e43992dbb375f166fc5737604ccda78ad43846fc",
-        "e3784a1dde2ce6c85ed0a4cac6f2badf35885150f96f53f2822f1e57623d0dae",
-        "7700564f6066b1a7628a30fc1a7ff4111c17e7220c7e2d7cb5269640d49f97c0",
-        "53ccec77c01bb1b0923cedd151aab5bea9ebb20bfa6d6eedd65f1f926d6f6536"
+        "8488642fbfc36576090d172de29195e73042230607471b2fddec08f787416bc3",
+        "1b8afb28605a391ce8aacf29969dc0dbf93d0e7332039daa936a73a8c6dd1018",
+        "c78858d7ca4f33dcd9f98268848f915e9bb0b9c63e0318151f6ad8fd1dac8bd1",
+        "f3063708ebd5de1cbc16b8091d7a00eaac327c94b4e2a0120f8102adc1f82704"
       ],
       "find": "<visible>![!String.IsEmpty($PARAM[croplogo]) + $EXP[Exp_TMDbHelper_IsCrop]]</visible>",
       "with": "<visible>[![!String.IsEmpty($PARAM[croplogo]) + $EXP[Exp_TMDbHelper_IsCrop]] | Skin.HasSetting(View.DisableClearlogoTitle)]</visible>"
@@ -76,10 +76,10 @@
       "kind": "insert",
       "count": 1,
       "contexts": [
-        "ce4b1fd22622559115beff3f09a4ec6b285360f5f4cc1e53a88933b10db2324f"
+        "7cc199b6caabb828659855e697caa8b02d52b7501ad85277d76b231cb5d7b7ea"
       ],
-      "find": "        \"views_text_labels\": {\n            \"label\": \"$LOCALIZE[31292]\",\n            \"control\": \"button\",\n            \"group\": \"views_viewtypes\",\n            \"description\": \"$LOCALIZE[31671]\",\n            \"label2\": \"$VAR[Label_Settings_TextViewMode]\",\n            \"onclick\": [\n                {\n                    \"action\": \"Skin.ToggleSetting(View.UseDetailedListLabels)\"\n                }\n            ]\n        },\n",
-      "with": "        \"views_text_labels\": {\n            \"label\": \"$LOCALIZE[31292]\",\n            \"control\": \"button\",\n            \"group\": \"views_viewtypes\",\n            \"description\": \"$LOCALIZE[31671]\",\n            \"label2\": \"$VAR[Label_Settings_TextViewMode]\",\n            \"onclick\": [\n                {\n                    \"action\": \"Skin.ToggleSetting(View.UseDetailedListLabels)\"\n                }\n            ]\n        },\n        \"views_clearlogo_title\": {\n            \"label\": \"Logo\",\n            \"control\": \"radiobutton\",\n            \"group\": \"views_viewtypes\",\n            \"description\": \"Use the clearlogo image for titles where one exists.\",\n            \"selected\": \"!Skin.HasSetting(View.DisableClearlogoTitle)\",\n            \"onclick\": [\n                {\n                    \"action\": \"Skin.ToggleSetting(View.DisableClearlogoTitle)\"\n                }\n            ]\n        },\n"
+      "find": "        \"interface_text_labels\": {\n            \"label\": \"$LOCALIZE[31292]\",\n            \"control\": \"button\",\n            \"group\": \"interface_text\",\n            \"description\": \"$LOCALIZE[31671]\",\n            \"label2\": \"$VAR[Label_Settings_TextViewMode]\",\n            \"onclick\": [\n                {\n                    \"action\": \"Skin.ToggleSetting(View.UseDetailedListLabels)\"\n                }\n            ],\n            \"tags\": [\n                \"$LOCALIZE[31808]\"\n            ]\n        },\n",
+      "with": "        \"interface_text_labels\": {\n            \"label\": \"$LOCALIZE[31292]\",\n            \"control\": \"button\",\n            \"group\": \"interface_text\",\n            \"description\": \"$LOCALIZE[31671]\",\n            \"label2\": \"$VAR[Label_Settings_TextViewMode]\",\n            \"onclick\": [\n                {\n                    \"action\": \"Skin.ToggleSetting(View.UseDetailedListLabels)\"\n                }\n            ],\n            \"tags\": [\n                \"$LOCALIZE[31808]\"\n            ]\n        },\n        \"interface_clearlogo_title\": {\n            \"label\": \"Logo\",\n            \"control\": \"radiobutton\",\n            \"group\": \"interface_text\",\n            \"description\": \"Use the clearlogo image for titles where one exists.\",\n            \"selected\": \"!Skin.HasSetting(View.DisableClearlogoTitle)\",\n            \"onclick\": [\n                {\n                    \"action\": \"Skin.ToggleSetting(View.DisableClearlogoTitle)\"\n                }\n            ]\n        },\n"
     }
   ]
 }

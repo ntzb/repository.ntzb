@@ -64,7 +64,7 @@ EXPRXML = "1080i/Includes_Expressions.xml"
 IMAGE_ANCHOR = '<control type="image">\n                    <height>info_title_logo_h</height>'
 
 SETTINGS_BUTTON = _radio_setting(
-    "views_clearlogo_title", "views_viewtypes", "Logo", SETTING, "!Skin.HasSetting(%s)" % SETTING,
+    "interface_clearlogo_title", "interface_text", "Logo", SETTING, "!Skin.HasSetting(%s)" % SETTING,
     description="Use the clearlogo image for titles where one exists.")
 
 
@@ -76,15 +76,15 @@ def title_edits(tree):
     # and widening the expectation to absorb that would rewrite the negated line,
     # inverting the negation across the new OR.
     for art in ("clearlogo", "tvshow.clearlogo", "artist.clearlogo"):
-        f = "<visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Art(%s))</visible>" % art
-        w = ("<visible>[String.IsEmpty($PARAM[container]$PARAM[listitem].Art(%s)) | "
+        f = "<visible>String.IsEmpty($PARAM[container]$PARAM[listitem_art].Art(%s))</visible>" % art
+        w = ("<visible>[String.IsEmpty($PARAM[container]$PARAM[listitem_art].Art(%s)) | "
              "Skin.HasSetting(%s)]</visible>" % (art, SETTING))
         yield INFO, "replace", f, w
     f = "<visible>![!String.IsEmpty($PARAM[croplogo]) + $EXP[Exp_TMDbHelper_IsCrop]]</visible>"
     w = ("<visible>[![!String.IsEmpty($PARAM[croplogo]) + $EXP[Exp_TMDbHelper_IsCrop]] | "
          "Skin.HasSetting(%s)]</visible>" % SETTING)
     yield INFO, "replace", f, w
-    anchor = _json_setting(tree, "views_text_labels")
+    anchor = _json_setting(tree, "interface_text_labels")
     yield SKINSET, "insert", anchor, anchor + SETTINGS_BUTTON
 
 
