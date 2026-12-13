@@ -977,7 +977,9 @@ def nextup_edits(tree):
                      '<include content="Layout_Labels_ShowTitle"', 1)
         # selected and item_w have to reach the labels; upstream's call site passes
         # neither, because upstream's labels have no use for either.
-        text = _swap(text, '                    <param name="item_h">$PARAM[item_h]</param>\n',
+        text = _swap(text, '                    <param name="top">10</param>\n'
+                     '                    <param name="item_h">$PARAM[item_h]</param>\n',
+                     '                    <param name="top">10</param>\n'
                      '                    <param name="item_h">$PARAM[item_h]</param>\n'
                      '                    <param name="item_w">$PARAM[item_w]</param>\n'
                      '                    <param name="selected">$PARAM[selected]</param>\n', 1)
@@ -1008,8 +1010,8 @@ def nextup_edits(tree):
         wall = _include_block(tree, LISTSXML, "List_%s_Wall" % base)
         wall = _swap(wall, '<include name="List_%s_Wall">' % base,
                      '<include name="List_%s_Wall">' % style, 1)
-        wall = _swap(wall, '<include content="List_%s_Row">' % base,
-                     '<include content="List_%s_Row">' % style, 1)
+        wall = _swap(wall, '<include content="List_%s_Row"' % base,
+                     '<include content="List_%s_Row"' % style, 2)
         rows.append(wall)
 
     yield LAYOUTSXML, "insert", LAYOUT_ANCHOR, "\n".join(layouts) + "\n" + LAYOUT_ANCHOR
