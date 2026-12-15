@@ -84,7 +84,7 @@ def title_edits(tree):
     w = ("<visible>[![!String.IsEmpty($PARAM[croplogo]) + $EXP[Exp_TMDbHelper_IsCrop]] | "
          "Skin.HasSetting(%s)]</visible>" % SETTING)
     yield INFO, "replace", f, w
-    anchor = _json_setting(tree, "interface_text_labels")
+    anchor = _json_setting(tree, "interface_scroll_labels")
     yield SKINSET, "insert", anchor, anchor + SETTINGS_BUTTON
 
 
