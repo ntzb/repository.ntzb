@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="jurialmunkey" version="3.8.0+ntzb21">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="jurialmunkey" version="3.8.2+ntzb21">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
 
@@ -8,7 +8,7 @@
         <import addon="script.texturemaker" version="0.2.9" optional="true"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2" />
         <import addon="resource.images.weathericons.white" version="0.0.1" />
-        <import addon="resource.images.arctic.splash" version="1.1.1" optional="true"/>
+        <import addon="resource.images.arctic.splash" version="1.2.0" optional="true"/>
         <import addon="resource.images.studios.coloured" version="0.0.1" />
         <import addon="resource.font.inter.unicode" version="0.0.2" optional="true"/>
         <import addon="resource.font.af3hebrew" version="1.2.0" />
@@ -296,7 +296,7 @@ provider-name="jurialmunkey">
 - Monitor polling pauses while Kine has the GUI suspended</news>
 </extension>
 </addon>
-<addon id="script.module.jurialmunkey" name="jurialmunkey common" provider-name="jurialmunkey" version="0.2.40+ntzb1">
+<addon id="script.module.jurialmunkey" name="jurialmunkey common" provider-name="jurialmunkey" version="0.2.41+ntzb1">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
     <import addon="script.module.requests" version="2.9.1"/>
@@ -304,8 +304,8 @@ provider-name="jurialmunkey">
   </requires>
   <extension point="xbmc.python.module" library="resources/modules" />
   <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Common code for jurialmunkey add-ons</summary>
     <description lang="en_GB">Common code required by TMDbHelper and other related jurialmunkey add-ons</description>
-    <description lang="zh_CN">TMDb 助手及其他相关 jurialmunkey 插件所需的通用代码</description>
     <license>GPL-3.0-or-later</license>
     <news>- Give each thread its own SimpleCache connection and close it explicitly
 - Isolate cache state and repair empty databases
