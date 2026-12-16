@@ -68,7 +68,7 @@
       "kind": "insert",
       "count": 1,
       "contexts": [
-        "34070e3ebefd93dad0f16264f3703c2297e7dd9e98fab2ab8f934bdcf21e7432"
+        "49c8153a5efc6961e80d6af4f9bf54db11958699b1b4bbf6805a58ba224be8f0"
       ],
       "find": "    </requires>",
       "with": "        <import addon=\"resource.font.af3hebrew\" version=\"1.2.0\" />\n    </requires>"
