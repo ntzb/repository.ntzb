@@ -1037,37 +1037,28 @@ PVR_CHANNELWIDTH = 380
 PVR_ROW_H = 80
 
 # Upstream draws the channel strip horizontally across the bottom of the OSD, four
-# items wide. A vertical panel fits ten of the same rows instead, which is what the
-# dialog is actually for: finding a channel, not admiring one.
-PVR_CONTROLS = """    <controls>
-        <control type="group">
-            <left>view_pad</left>
-            <width>960</width>
-            <top>view_pad</top>
-            <bottom>view_pad</bottom>
+# items wide. A vertical panel fits nine of the same rows instead, which is what the
+# dialog is actually for: finding a channel, not admiring one. Upstream's group tabs
+# (4000) head the panel; left and right on a list step the tabs, as they used to step
+# the player's channel group.
+PVR_NOWPLAYING = "$EXP[Exp_PVRChannelsOSD_NowPlaying]"
+PVR_TABS_H = 80
 
-            <include content="Object_ItemBack">
-                <param name="colordiffuse">main_bg_70</param>
-            </include>
 
-            <control type="label">
-                <height>50</height>
-                <left>20</left>
-                <align>left</align>
-                <aligny>center</aligny>
-                <font>font_mini</font>
-                <label>$INFO[VideoPlayer.ChannelGroup,$LOCALIZE[19141]: ,]</label>
-                <textcolor>main_fg_70</textcolor>
-            </control>
-
-            <control type="fixedlist" id="11">
-                <top>50</top>
+def _pvr_list(cid, visible, extra=""):
+    return """
+            <control type="fixedlist" id="%(id)s">
+                <top>%(top)d</top>
                 <bottom>0</bottom>
                 <orientation>vertical</orientation>
                 <focusposition>4</focusposition>
-                <movement>4</movement>
-                <onleft>PreviousChannelGroup</onleft>
-                <onright>NextChannelGroup</onright>
+                <movement>4</movement>%(extra)s
+                <visible>%(visible)s</visible>
+                <onup>4000</onup>
+                <onleft>SetFocus(4000)</onleft>
+                <onleft>Control.Move(4000,-1)</onleft>
+                <onright>SetFocus(4000)</onright>
+                <onright>Control.Move(4000,1)</onright>
                 <itemlayout height="%(h)d">
                     <include content="Layout_PVROSDChannel">
                         <param name="selected">false</param>
@@ -1079,8 +1070,50 @@ PVR_CONTROLS = """    <controls>
                     </include>
                 </focusedlayout>
             </control>
-        </control>
-    </controls>""" % {"h": PVR_ROW_H}
+""" % {"id": cid, "top": PVR_TABS_H, "extra": extra, "visible": visible, "h": PVR_ROW_H}
+
+
+PVR_CONTROLS = """    <controls>
+        <control type="group">
+            <left>view_pad</left>
+            <width>960</width>
+            <top>view_pad</top>
+            <bottom>view_pad</bottom>
+
+            <include content="Object_ItemBack">
+                <param name="colordiffuse">main_bg_70</param>
+            </include>
+
+            <control type="group">
+                <height>%(tabs)d</height>
+                <include content="Categories_Selector">
+                    <param name="id">4000</param>
+                    <param name="altfocusid">4000</param>
+                    <top>0</top>
+                    <height>%(tabs)d</height>
+                    <onup>PreviousMenu</onup>
+                    <ondown condition="%(np)s">11</ondown>
+                    <ondown condition="!%(np)s">4001</ondown>
+                    <onclick condition="%(np)s">SetFocus(11)</onclick>
+                    <onclick condition="!%(np)s">SetFocus(4001)</onclick>
+                    <content>
+                        <item>
+                            <label>$LOCALIZE[31244]</label>
+                        </item>
+                    </content>
+                    <content>pvr://channels/tv/</content>
+                </include>
+            </control>
+%(now)s%(group)s        </control>
+    </controls>""" % {
+    "tabs": PVR_TABS_H, "np": PVR_NOWPLAYING,
+    "now": _pvr_list("11", PVR_NOWPLAYING),
+    "group": _pvr_list("4001", "!" + PVR_NOWPLAYING, """
+                <content target="tvchannels">$INFO[Container(4000).ListItem.FolderPath]</content>
+                <include content="Animation_ConditionalFade">
+                    <param name="condition">Container(4001).IsUpdating</param>
+                </include>"""),
+}
 
 
 def _pvr_osd_row(tree):
@@ -1124,6 +1157,11 @@ def pvr_osd_edits(tree):
     with open(os.path.join(tree, PVROSD), "rb") as fh:
         dialog = fh.read().decode("utf-8")
     controls = _span(dialog, "    <controls>", "    </controls>") + "    </controls>"
+    for needle in ('<expression name="Exp_PVRChannelsOSD_NowPlaying">', 'Categories_Selector">'):
+        if needle not in dialog and not any(
+                needle in open(os.path.join(tree, "1080i", f), encoding="utf-8").read()
+                for f in os.listdir(os.path.join(tree, "1080i")) if f.endswith(".xml")):
+            raise SystemExit("derive: %r is gone" % needle)
     yield LAYOUTSXML, "insert", PVR_ROW_ANCHOR, _pvr_osd_row(tree) + "\n" + PVR_ROW_ANCHOR
     # Our controls hold only list 11; 3.8.4 points the default at its group selector.
     default = re.search(r'    <defaultcontrol always="true">(\d+)</defaultcontrol>\n', dialog)
