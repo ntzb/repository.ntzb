@@ -1125,6 +1125,13 @@ def pvr_osd_edits(tree):
         dialog = fh.read().decode("utf-8")
     controls = _span(dialog, "    <controls>", "    </controls>") + "    </controls>"
     yield LAYOUTSXML, "insert", PVR_ROW_ANCHOR, _pvr_osd_row(tree) + "\n" + PVR_ROW_ANCHOR
+    # Our controls hold only list 11; 3.8.4 points the default at its group selector.
+    default = re.search(r'    <defaultcontrol always="true">(\d+)</defaultcontrol>\n', dialog)
+    if not default:
+        raise SystemExit("derive: %s has no defaultcontrol" % PVROSD)
+    if default.group(1) != "11":
+        yield PVROSD, "replace", default.group(0), default.group(0).replace(
+            ">%s<" % default.group(1), ">11<")
     yield PVROSD, "replace", controls, PVR_CONTROLS
 
 
