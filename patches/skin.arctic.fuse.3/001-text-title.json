@@ -17,13 +17,13 @@
       "kind": "replace",
       "count": 4,
       "contexts": [
-        "3877603e34d9753c6777ce581b365159f4f012f4265ae1c895424251c179b5ae",
-        "4d2ff6da904a0ff2a3b0829c5f5c3dd85816068bd4e8ba66ed5924a4fa4ea915",
-        "377731f1142f20535de01ee886f39e3fc606986d8c26eec039b2865bc2e494ec",
-        "3ff856f7a5d771a24e5f571f746e461ebf3ff142492e58889ce459629bd207e3"
+        "7b64419115dc450bb7cf09b1901d296ed98174bfbbc59ff0591fab638db11f22",
+        "4579f137269d4e8d62c12697d0cd7d50d41248b7341851929b4f672517387085",
+        "0cc5172da4a1428f0161c7336249a668bd707d20f54ae0182113465cd561e239",
+        "4f303a70acb21a2126430a2862d420bb8f23ee4a66f7557fe032274e7fa06e2c"
       ],
-      "find": "<control type=\"image\">\n                    <height>info_title_logo_h</height>",
-      "with": "<control type=\"image\">\n                    <visible>!Skin.HasSetting(View.DisableClearlogoTitle)</visible>\n                    <height>info_title_logo_h</height>"
+      "find": "<control type=\"image\">\n                    <height>$PARAM[logo_height]</height>",
+      "with": "<control type=\"image\">\n                    <visible>!Skin.HasSetting(View.DisableClearlogoTitle)</visible>\n                    <height>$PARAM[logo_height]</height>"
     },
     {
       "file": "1080i/Includes_Info.xml",
@@ -63,9 +63,9 @@
       "kind": "replace",
       "count": 4,
       "contexts": [
-        "8488642fbfc36576090d172de29195e73042230607471b2fddec08f787416bc3",
-        "1b8afb28605a391ce8aacf29969dc0dbf93d0e7332039daa936a73a8c6dd1018",
-        "c78858d7ca4f33dcd9f98268848f915e9bb0b9c63e0318151f6ad8fd1dac8bd1",
+        "be541c92be7304b410ac56be585997e675b972f4c46c7384eaf0168d997aa5bc",
+        "52ecbb170bca14aeacf4c0a321e37cd165432c417e08b2fc9b662750808094bb",
+        "adb4d1e7cf85a78fb4cc5f55f71e08accc0b3c13057468f0a14d1e422a758fc0",
         "f3063708ebd5de1cbc16b8091d7a00eaac327c94b4e2a0120f8102adc1f82704"
       ],
       "find": "<visible>![!String.IsEmpty($PARAM[croplogo]) + $EXP[Exp_TMDbHelper_IsCrop]]</visible>",

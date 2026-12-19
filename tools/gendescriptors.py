@@ -61,7 +61,7 @@ def _json_setting(tree, key):
 FONTXML = "1080i/Font.xml"
 EXPRXML = "1080i/Includes_Expressions.xml"
 
-IMAGE_ANCHOR = '<control type="image">\n                    <height>info_title_logo_h</height>'
+IMAGE_ANCHOR = '<control type="image">\n                    <height>$PARAM[logo_height]</height>'
 
 SETTINGS_BUTTON = _radio_setting(
     "interface_clearlogo_title", "interface_text", "Logo", SETTING, "!Skin.HasSetting(%s)" % SETTING,
