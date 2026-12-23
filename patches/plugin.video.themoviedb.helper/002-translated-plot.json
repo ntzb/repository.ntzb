@@ -17,30 +17,30 @@
       "kind": "replace",
       "count": 1,
       "contexts": [
-        "99a955083770a0891e6cf37fbfcc81e6e0b02b3833ec8d2ef61466cb2d15f1aa"
+        "15e0533e53024fd411f6e058fa3544876b9019fd3e27c2d81ef1f2d134247b31"
       ],
-      "find": "    @property\n    def is_translation(self):\n        if self.cache_refresh == 'force':\n            return True\n        if self.cache_translations:\n            return True\n        if get_setting('force_english_plot_fallback'):\n            return True\n        return False\n",
-      "with": "    @property\n    def is_translation(self):\n        return True\n"
+      "find": "    @property\r\n    def is_translation(self):\r\n        if self.cache_refresh == 'force':\r\n            return True\r\n        if self.cache_translations:\r\n            return True\r\n        if get_setting('force_english_plot_fallback'):\r\n            return True\r\n        return False\r\n",
+      "with": "    @property\r\n    def is_translation(self):\r\n        return True\r\n"
     },
     {
       "file": "resources/tmdbhelper/lib/items/database/mappings.py",
       "kind": "insert",
       "count": 1,
       "contexts": [
-        "b531c960aef273a5ec94033d739d944243da5b2e1a07d94e6053fabf771e4e95"
+        "6634c78458de0435e89cf944f673be43c59015fc23114a09a9df2085d2afeed8"
       ],
-      "find": "    def get_info(self, data, **kwargs):\n        self.data = data\n        self.item = self.get_empty_item()\n        self.item = self.map_item(self.item, data)\n        self.item = self.map_dict(self.item, data)\n",
-      "with": "    def set_translated_plot(self, item):\n        iso_language = self.language[:2]\n        for i in item['translation']:\n            if i['iso_language'] != iso_language:\n                continue\n            if i['plot']:\n                item['item']['plot'] = i['plot']\n            break\n        return item\n\n    def get_info(self, data, **kwargs):\n        self.data = data\n        self.item = self.get_empty_item()\n        self.item = self.map_item(self.item, data)\n        self.item = self.map_dict(self.item, data)\n        self.item = self.set_translated_plot(self.item)\n"
+      "find": "    def get_info(self, data, **kwargs):\r\n        self.data = data\r\n        self.item = self.get_empty_item()\r\n        self.item = self.map_item(self.item, data)\r\n        self.item = self.map_dict(self.item, data)\r\n",
+      "with": "    def set_translated_plot(self, item):\r\n        iso_language = self.language[:2]\r\n        for i in item['translation']:\r\n            if i['iso_language'] != iso_language:\r\n                continue\r\n            if i['plot']:\r\n                item['item']['plot'] = i['plot']\r\n            break\r\n        return item\r\n\r\n    def get_info(self, data, **kwargs):\r\n        self.data = data\r\n        self.item = self.get_empty_item()\r\n        self.item = self.map_item(self.item, data)\r\n        self.item = self.map_dict(self.item, data)\r\n        self.item = self.set_translated_plot(self.item)\r\n"
     },
     {
       "file": "resources/tmdbhelper/lib/items/database/details/merge.py",
       "kind": "insert",
       "count": 1,
       "contexts": [
-        "392c7ba54ff0fa0fde9089a9e8dc25834bddf05865cae893bb26d712f2074187"
+        "5911d7a6928a6c283d68571611e7c116fdbf4c5196d57daea65567f450491039"
       ],
-      "find": "        merged['infolabels']['tvshowtitle'] = infolabels.get('tvshowtitle') or merged['infolabels'].get('tvshowtitle')\n",
-      "with": "        merged['infolabels']['tvshowtitle'] = infolabels.get('tvshowtitle') or merged['infolabels'].get('tvshowtitle')\n        merged['infolabels']['plot'] = infolabels.get('plot') or merged['infolabels'].get('plot')\n"
+      "find": "        merged['infolabels']['tvshowtitle'] = infolabels.get('tvshowtitle') or merged['infolabels'].get('tvshowtitle')\r\n",
+      "with": "        merged['infolabels']['tvshowtitle'] = infolabels.get('tvshowtitle') or merged['infolabels'].get('tvshowtitle')\r\n        merged['infolabels']['plot'] = infolabels.get('plot') or merged['infolabels'].get('plot')\r\n"
     }
   ]
 }

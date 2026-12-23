@@ -13,10 +13,10 @@
       "kind": "replace",
       "count": 1,
       "contexts": [
-        "02ce49e09de9b3e168a7946d65dad84bf048e6ff9362a8c61321bfa90ba34f13"
+        "5cf74afd1b1be5f57fe984b34641c613715f0849c2c1e619b3cc0e381ad3db44"
       ],
-      "find": "    @property\n    def iso_language(self):\n        return self.language[:2]\n",
-      "with": "    @property\n    def iso_language(self):\n        return 'en'\n"
+      "find": "    @property\r\n    def iso_language(self):\r\n        return self.language[:2]\r\n",
+      "with": "    @property\r\n    def iso_language(self):\r\n        return 'en'\r\n"
     }
   ]
 }

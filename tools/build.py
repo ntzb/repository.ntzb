@@ -17,7 +17,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import patchlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Since repository.jurialmunkey 3.8 only skins are per Kodi version; everything
+# else is served once from repo/zips.
 UPSTREAM = "https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/omega/zips"
+UPSTREAM_SHARED = "https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/repo/zips"
 KODI = "https://mirrors.kodi.tv/addons/omega"
 # Fishenzon publishes one addons.xml at the repo root and the released zips
 # under zips/<id>/, which is where <datadir> in repository.Fishenzon points.
@@ -35,8 +38,8 @@ IDAN = "plugin.video.idanplus"
 NEXTEP = "plugin.video.nextep"
 BUILD_N = 22
 SCRAPER_BUILD_N = 2
-HELPER_BUILD_N = 1
-MODULE_BUILD_N = 1
+HELPER_BUILD_N = 2
+MODULE_BUILD_N = 2
 IDAN_BUILD_N = 1
 FONT_VERSION = "1.2.0"
 NEXTEP_VERSION = "1.0.0"
@@ -56,8 +59,13 @@ def index_version(blob, addon_id, where):
     raise SystemExit("%s not found in %s" % (addon_id, where))
 
 
+def upstream_base(addon_id):
+    return UPSTREAM if addon_id.startswith("skin.") else UPSTREAM_SHARED
+
+
 def upstream_version(addon_id):
-    return index_version(fetch(UPSTREAM + "/addons.xml"), addon_id, "jurialmunkey addons.xml")
+    base = upstream_base(addon_id)
+    return index_version(fetch(base + "/addons.xml"), addon_id, base + "/addons.xml")
 
 
 _kodi_index = None
@@ -334,14 +342,14 @@ def main():
     # Published under the stock id: Arctic Fuse 3 imports plugin.video.themoviedb.helper
     # by name and the add-on's Trakt token lives in its settings, so a rename would cost
     # the skin its dependency and the user their login.
-    htree = unpack("%s/%s/%s-%s.zip" % (UPSTREAM, HELPER, HELPER, hup), work, HELPER)
+    htree = unpack("%s/%s/%s-%s.zip" % (UPSTREAM_SHARED, HELPER, HELPER, hup), work, HELPER)
     patch(htree, HELPER)
     set_addon_version(htree, hours)
 
     # Published under the stock id too, and for a harder reason: this one is a declared
     # <requires> of TMDb Helper, script.skinvariables and script.texturemaker, so a
     # rename would leave all three unable to resolve their dependency.
-    mtree = unpack("%s/%s/%s-%s.zip" % (UPSTREAM, MODULE, MODULE, mup), work, MODULE)
+    mtree = unpack("%s/%s/%s-%s.zip" % (UPSTREAM_SHARED, MODULE, MODULE, mup), work, MODULE)
     patch(mtree, MODULE)
     set_addon_version(mtree, mours)
 

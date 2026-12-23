@@ -13,10 +13,10 @@
       "kind": "replace",
       "count": 1,
       "contexts": [
-        "ef7ecb8cc333f95568df029b1388667d4c73aaa64c578e7c792a68493837cb11"
+        "835759333cbf98facb0e4fd5f0e3709e5138d278b1c9078b7e30910f03a48c4e"
       ],
-      "find": "        def get_genres(tmdb_type, get_response_json):\n            genres = get_response_json('genre', tmdb_type, 'list') or {}\n",
-      "with": "        def get_genres(tmdb_type, get_response_json):\n            requrl = self.tmdb_api.get_request_url('genre', tmdb_type, 'list', language=self.tmdb_api.language)\n            genres = self.tmdb_api.get_api_request_json(requrl) or {}\n"
+      "find": "        def get_genres(tmdb_type, get_response_json):\r\n            genres = get_response_json('genre', tmdb_type, 'list') or {}\r\n",
+      "with": "        def get_genres(tmdb_type, get_response_json):\r\n            requrl = self.tmdb_api.get_request_url('genre', tmdb_type, 'list', language=self.tmdb_api.language)\r\n            genres = self.tmdb_api.get_api_request_json(requrl) or {}\r\n"
     }
   ]
 }

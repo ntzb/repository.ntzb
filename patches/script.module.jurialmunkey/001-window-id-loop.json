@@ -13,10 +13,10 @@
       "kind": "replace",
       "count": 1,
       "contexts": [
-        "52a768c78809673e1149e8b385d407773fcd81927e890f80eda4eb10f1e97c98"
+        "f26b1c9663a8651fc0fde97d722a994bd61dbcf25d3c0e38741bfdfb407b0a88"
       ],
-      "find": "def get_current_window(get_dialog=True):\n    dialog = xbmcgui.getCurrentWindowDialogId() if get_dialog else None\n    return dialog if dialog not in DIALOG_ID_EXCLUDELIST else xbmcgui.getCurrentWindowId()\n",
-      "with": "def get_current_window(get_dialog=True):\n    dialog = xbmcgui.getCurrentWindowDialogId() if get_dialog else None\n    if dialog not in DIALOG_ID_EXCLUDELIST:\n        return dialog\n    window = xbmcgui.getCurrentWindowId()\n    # Both calls answer WINDOW_INVALID when there is nothing to report, and asking\n    # xbmcgui.Window() for that id logs an error every time. Fall back to home.\n    return window if window not in DIALOG_ID_EXCLUDELIST else 10000\n"
+      "find": "def get_current_window(get_dialog=True):\r\n    dialog = xbmcgui.getCurrentWindowDialogId() if get_dialog else None\r\n    return dialog if dialog not in DIALOG_ID_EXCLUDELIST else xbmcgui.getCurrentWindowId()\r\n",
+      "with": "def get_current_window(get_dialog=True):\r\n    dialog = xbmcgui.getCurrentWindowDialogId() if get_dialog else None\r\n    if dialog not in DIALOG_ID_EXCLUDELIST:\r\n        return dialog\r\n    window = xbmcgui.getCurrentWindowId()\r\n    # Both calls answer WINDOW_INVALID when there is nothing to report, and asking\r\n    # xbmcgui.Window() for that id logs an error every time. Fall back to home.\r\n    return window if window not in DIALOG_ID_EXCLUDELIST else 10000\r\n"
     }
   ]
 }

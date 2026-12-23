@@ -1178,6 +1178,9 @@ def build(tree, pid, upstream, absent, gen):
     for rel, kind, find, with_ in gen(tree):
         with open(os.path.join(tree, rel), "rb") as fh:
             buf = fh.read()
+        # Edits are spelled with LF; a CRLF file gets them in its own endings.
+        if b"\r\n" in buf and "\r\n" not in find:
+            find, with_ = find.replace("\n", "\r\n"), with_.replace("\n", "\r\n")
         n = buf.count(find.encode("utf-8"))
         if n == 0:
             raise SystemExit("%s: anchor not found: %r" % (rel, find[:70]))
