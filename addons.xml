@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="jurialmunkey" version="3.8.7+ntzb22">
+<addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="jurialmunkey" version="3.8.8+ntzb22">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
 
-        <import addon="script.skinvariables" version="2.3.24" />
+        <import addon="script.skinvariables" version="2.3.25" />
         <import addon="script.texturemaker" version="0.2.9" optional="true"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2" />
         <import addon="resource.images.weathericons.white" version="0.0.1" />
@@ -244,7 +244,7 @@ v3.0.0 (2024-04-17)
   </extension>
 </addon>
 <addon id="plugin.video.themoviedb.helper"
-version="6.22.9+ntzb1"
+version="6.22.9+ntzb2"
 name="TMDb Helper"
 provider-name="jurialmunkey">
 <requires>
@@ -252,7 +252,7 @@ provider-name="jurialmunkey">
   <import addon="script.module.requests" version="2.9.1"/>
   <import addon="script.module.pil" version="1.1.7"/>
   <import addon="script.module.addon.signals" version="0.0.6" />
-  <import addon="script.module.jurialmunkey" version="0.2.40" />
+  <import addon="script.module.jurialmunkey" version="0.2.41" />
   <import addon="script.module.infotagger" version="0.1.0" />
   <import addon="script.module.qrcode" version="6.1.0" />
 </requires>
@@ -296,7 +296,7 @@ provider-name="jurialmunkey">
 - Monitor polling pauses while Kine has the GUI suspended</news>
 </extension>
 </addon>
-<addon id="script.module.jurialmunkey" name="jurialmunkey common" provider-name="jurialmunkey" version="0.2.41+ntzb1">
+<addon id="script.module.jurialmunkey" name="jurialmunkey common" provider-name="jurialmunkey" version="0.2.41+ntzb2">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
     <import addon="script.module.requests" version="2.9.1"/>
@@ -307,7 +307,8 @@ provider-name="jurialmunkey">
     <summary lang="en_GB">Common code for jurialmunkey add-ons</summary>
     <description lang="en_GB">Common code required by TMDbHelper and other related jurialmunkey add-ons</description>
     <license>GPL-3.0-or-later</license>
-    <news>- Give each thread its own SimpleCache connection and close it explicitly
+    <news>- Redact bearer tokens and authentication tokens from request error logs
+- Give each thread its own SimpleCache connection and close it explicitly
 - Isolate cache state and repair empty databases
 - Fix parameter parsing when values contain more than one '='</news>
     <website>https://github.com/jurialmunkey/script.module.jurialmunkey</website>
