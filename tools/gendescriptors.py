@@ -932,7 +932,7 @@ ROW_ANCHOR = '    <include name="List_Landscape_Row">\n'
 
 LABELS_BRANCH_HEAD = '                    <include content="Object_Control" condition="![$PARAM[use_label]]">'
 LABELS_BRANCH_END = ('                    <control type="group">\n'
-                     '                        <visible>[$PARAM[include_detailed_labels]]')
+                     '                        <visible>')
 _VISIBLE = re.compile(r"<visible>(.*)</visible>")
 
 
